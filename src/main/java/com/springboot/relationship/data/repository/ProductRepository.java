@@ -1,6 +1,7 @@
 package com.springboot.relationship.data.repository;
 
 import com.springboot.relationship.data.entity.Product;
+import com.springboot.relationship.data.entity.Provider;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -30,4 +31,6 @@ public interface ProductRepository  extends JpaRepository<Product, Long> {
     // 특정 칼럼만 추출하는 쿼리
     @Query("SELECT p.name, p.price, p.stock FROM Product p WHERE p.name = :name")
     List<Object[]> findByNameParam2(@Param("name") String name);
+
+    List<Product> provider(Provider provider);
 }
